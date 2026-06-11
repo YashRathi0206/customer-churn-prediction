@@ -1,0 +1,155 @@
+Customer Churn Prediction & Risk Segmentation Report
+Introduction
+
+Customer churn is one of the biggest challenges faced by subscription-based businesses such as telecom companies, streaming services, and internet providers. Customer churn refers to customers leaving or discontinuing a service. Losing customers directly impacts company revenue and increases customer acquisition costs. Therefore, predicting churn before customers leave is extremely important for improving customer retention and profitability.
+
+The objective of this project was to build a complete end-to-end machine learning pipeline capable of predicting customer churn using telecom customer data. The project also focused on identifying high-risk customers through customer risk segmentation and visual analytics. The entire workflow included data preprocessing, exploratory data analysis, feature engineering, machine learning model training, evaluation, visualization, and business recommendation generation.
+
+Dataset Overview
+
+The dataset used in this project was the Telco Customer Churn dataset obtained from Kaggle. The dataset contains information about telecom customers, including demographic details, subscription information, billing details, internet services, contract types, payment methods, and churn status.
+
+The dataset contains approximately 7,000 customer records and multiple features related to customer behavior and account usage. The target variable in the dataset is the “Churn” column, which indicates whether a customer left the company or not.
+
+The dataset included both categorical and numerical variables such as:
+
+Gender
+SeniorCitizen
+Partner
+Dependents
+Tenure
+PhoneService
+InternetService
+Contract
+PaymentMethod
+MonthlyCharges
+TotalCharges
+Churn
+Data Preprocessing & Feature Engineering
+
+Several preprocessing steps were performed before training the machine learning models.
+
+First, missing and invalid values in the TotalCharges column were identified and converted into numerical format using Pandas. Missing values were handled using median imputation to maintain data consistency.
+
+Categorical columns were encoded using Label Encoding so that machine learning algorithms could process the data efficiently. Numerical features were standardized using StandardScaler to improve model performance.
+
+Additional features were also created to improve predictive power, such as:
+
+ChargesPerMonth = TotalCharges / tenure
+SeniorWithNoSupport = SeniorCitizen AND no TechSupport
+
+These engineered features helped capture customer payment patterns and support-related risk behavior.
+
+The dataset was then divided into training and testing sets using an 80-20 stratified split to preserve the original churn class distribution.
+
+Model Training & Evaluation
+
+Three different classification models were trained and compared:
+
+Logistic Regression
+Random Forest Classifier
+Gradient Boosting / XGBoost Classifier
+
+Each model was evaluated using multiple performance metrics:
+
+Accuracy
+Precision
+Recall
+F1-Score
+ROC-AUC Score
+
+Confusion matrices and ROC curves were generated to compare model performance visually.
+
+Among all models, the Gradient Boosting / XGBoost model performed the best because it achieved the highest ROC-AUC score and showed strong balance between precision and recall. It was better at identifying hidden churn patterns and handling complex relationships between customer features.
+
+Hyperparameter tuning was also performed using GridSearchCV to further optimize model performance.
+
+Risk Segmentation Analysis
+
+One of the advanced objectives of this project was customer risk segmentation.
+
+Instead of simply predicting churn as Yes or No, the model’s predicted churn probabilities were used to classify customers into three risk groups:
+
+High Risk → Probability ≥ 0.70
+Medium Risk → Probability between 0.40 and 0.69
+Low Risk → Probability < 0.40
+
+This segmentation approach helps businesses prioritize customer retention strategies more effectively.
+
+The analysis revealed that high-risk customers generally had the following characteristics:
+
+Month-to-month contracts
+Higher monthly charges
+Lower customer tenure
+Fewer support services
+Electronic payment methods
+
+Low-risk customers usually had long-term contracts, lower monthly costs, and higher tenure values.
+
+Visualizations & Insights
+
+Several visualizations were created during the project to better understand customer behavior and churn patterns.
+
+The major charts included:
+
+Correlation Heatmap
+Churn Distribution Plot
+Feature Importance Chart
+ROC Curve Comparison
+Confusion Matrices
+Tenure Distribution Histogram
+Churn Rate by Contract Type
+Risk Tier Pie Chart
+Interactive Scatter Plot using Plotly
+
+Feature importance analysis showed that the most influential churn-related factors were:
+
+Contract Type
+Monthly Charges
+Tenure
+Internet Service
+Payment Method
+
+Customers using month-to-month contracts showed the highest churn rates compared to one-year or two-year contracts.
+
+Business Recommendations
+
+Based on the project findings, the following business recommendations were proposed:
+
+1. Improve Customer Retention Programs
+
+The company should identify high-risk customers early and offer personalized retention campaigns such as discounts, loyalty rewards, or bundled service offers.
+
+2. Encourage Long-Term Contracts
+
+Customers with long-term contracts showed significantly lower churn rates. Therefore, the company should provide incentives for customers to switch from month-to-month contracts to yearly subscription plans.
+
+3. Improve Technical Support Services
+
+Customers without technical support services showed higher churn probability. Better customer support and faster issue resolution can improve customer satisfaction and retention.
+
+4. Personalized Marketing
+
+The company should use customer segmentation to create targeted marketing strategies for different customer groups instead of applying the same strategy to all customers.
+
+Limitations of the Project
+
+Although the project achieved strong predictive performance, several limitations still exist.
+
+The dataset did not contain customer behavioral information such as:
+
+Internet usage frequency
+Customer complaints
+Customer support interactions
+Customer satisfaction ratings
+Real-time engagement data
+
+Including these features could further improve model accuracy and business insights.
+
+Additionally, the project used a static dataset rather than real-time streaming customer data.
+
+Conclusion
+
+This project successfully demonstrated a complete machine learning workflow for customer churn prediction and customer risk segmentation. The implementation included data analysis, preprocessing, feature engineering, model comparison, risk analysis, and business-focused recommendations.
+
+The developed solution can help telecom companies proactively identify high-risk customers and reduce churn through data-driven decision-making strategies. The project also highlighted the importance of interpretability and business understanding in machine learning applications.
